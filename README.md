@@ -1,34 +1,59 @@
-# YouTube Channel Monitor (Trình theo dõi kênh YouTube)
-
-Một script Node.js đơn giản để tự động theo dõi kênh YouTube và tải về các video mới nhất ngay khi chúng được đăng tải.
-
-Script này sử dụng phương pháp **RSS Feed** để theo dõi, giúp đảm bảo tốc độ, hiệu suất cao và tránh bị chặn IP.
-
-## Tính năng
-
-- **Theo dõi qua RSS:** Sử dụng RSS feed chính thức của YouTube để phát hiện video mới.
-- **Tự động tải về:** Sử dụng `ytdl-core` để tải video mới nhất với chất lượng cao nhất (có cả âm thanh và hình ảnh).
-- **Phát hiện nhiều video:** Có khả năng phát hiện và tải về nhiều video nếu kênh đăng tải nhiều video cùng lúc.
-- **Công cụ tìm Channel ID:** Đi kèm một script (`findChannelId.js`) sử dụng Puppeteer để dễ dàng tìm `CHANNEL_ID` của bất kỳ kênh nào từ URL của họ.
-
-## Cài đặt
-
-1.  Clone hoặc tải về dự án này.
-2.  Mở terminal trong thư mục dự án.
-3.  Chạy lệnh sau để cài đặt các thư viện cần thiết:
-    ```bash
-    npm install
-    ```
+# YouTube Channel Video Tracker
 
 ## Hướng dẫn sử dụng
 
-Quá trình sử dụng gồm 3 bước đơn giản:
+Quá trình sử dụng gồm **3 bước đơn giản**:
 
+---
 ### Bước 1: Tìm `CHANNEL_ID` của kênh
 
-Bạn cần `CHANNEL_ID` (ví dụ: `UCX6OQ3DkcsbYNE6H8uQQuVA`) chứ không phải tên (`@MrBeast`). Chạy script `findChannelId.js` để tìm nó:
+Bạn cần **`CHANNEL_ID`** (ví dụ: `UCX6OQ3DkcsbYNE6H8uQQuVA`) chứ **không phải** tên kênh (ví dụ: `@MrBeast`).
+
+Chạy script **`findChannelId.js`** để tìm ID kênh:
 
 ```bash
 # Thay bằng URL kênh bạn muốn theo dõi
-node findChannelId.js [https://www.youtube.com/@MrBeast](https://www.youtube.com/@MrBeast)
+node findChannelId.js https://www.youtube.com/@MrBeast
 ```
+
+Script sẽ in ra **CHANNEL_ID** của kênh.  
+Hãy copy ID này để dùng ở bước tiếp theo.
+
+---
+
+### Bước 2: Cấu hình Script chính
+
+Mở file **`index.js`** và dán `CHANNEL_ID` bạn vừa copy vào biến `CHANNEL_ID`:
+
+```javascript
+// index.js
+
+// --- CẤU HÌNH ---
+// Dán CHANNEL_ID bạn tìm được ở Bước 1 vào đây
+const CHANNEL_ID = 'UCX6OQ3DkcsbYNE6H8uQQuVA'; // THAY ĐỔI ID NÀY
+const CHECK_INTERVAL_MS = 5 * 60 * 1000; // 5 phút
+// --- KẾT THÚC CẤU HÌNH ---
+```
+
+Bạn cũng có thể thay đổi `CHECK_INTERVAL_MS` (thời gian kiểm tra) nếu muốn,  
+ví dụ: 10 phút = `10 * 60 * 1000`.
+
+---
+
+### Bước 3: Chạy trình theo dõi
+
+Chạy script **`index.js`** để bắt đầu theo dõi:
+
+```bash
+node index.js
+```
+
+Script sẽ:
+1. Lần đầu chạy: lấy danh sách video hiện có của kênh.  
+2. Sau đó: cứ mỗi 5 phút sẽ tự kiểm tra kênh.  
+3. Khi phát hiện video mới → sẽ **tự động tải về** thư mục `downloads`.
+
+---
+
+**Hoàn tất!**  
+Giờ đây bạn đã có thể tự động theo dõi và tải video mới từ bất kỳ kênh YouTube nào.
